@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24231f">
+  <meta name="description" content="從客語詞彙與拼音出發，寫下歌詞並製作 Suno AI 音樂提示詞。">
+  <title>山歌備忘錄｜客語拼音 × AI 歌曲創作</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar"><a class="brand" href="#top" aria-label="山歌備忘錄首頁"><span class="brand-stamp">山</span><span>山歌備忘錄 <small>Hakka songbook</small></span></a><a class="top-link" href="#songbook">開始創作 <span>↘</span></a></header>
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy"><p class="eyebrow"><span class="eyebrow-dot"></span>客語拼音 × AI 歌曲創作</p><h1>把生活裡的話，<br><em>唱成一首歌。</em></h1><p class="hero-intro">從一個客家詞彙開始，找回它的聲音，再把想說的故事寫進歌裡。</p>
+      <div class="quick-steps" aria-label="三步驟快速操作">
+        <a class="step" href="#dictionary"><span class="step-no">01</span><span><b>查拼音與翻譯</b><small>找詞、聽見語言的樣子</small></span><span class="step-arrow">↘</span></a>
+        <a class="step" href="#songbook"><span class="step-no">02</span><span><b>生成歌詞與 Prompt</b><small>挑主題，讓靈感落筆</small></span><span class="step-arrow">↘</span></a>
+        <a class="step" href="#suno"><span class="step-no">03</span><span><b>前往 Suno 生成音樂</b><small>複製提示詞，開始作曲</small></span><span class="step-arrow">↗</span></a>
+      </div></div>
+      <div class="hero-art" aria-label="客家山城與歌本插畫"><div class="sun"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div><div class="house"><span></span></div><div class="hero-note tape-note">風從山肚行過<br>帶等一句老話</div><div class="hero-caption">FIELD NOTES · 01<br>HILLSIDE / HAKKA</div><div class="music-mark">♪</div></div>
+      <span class="hero-side-note">COLLECT A WORD, MAKE A SONG · 2026</span>
+    </section>
+
+    <section class="section wrap" id="dictionary">
+      <div class="section-heading"><div><p class="eyebrow"><span class="section-index">01</span> WORD COLLECTION</p><h2>拼音小抄 <span>・</span> 詞彙收藏</h2><p class="section-desc">先挑一個喜歡的詞。每張小卡，都留著它自己的聲音。</p></div><div class="section-doodle">say it<br><u>your way</u> ↗</div></div>
+      <div class="dictionary-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="搜尋漢字或拼音…" aria-label="搜尋客語詞彙"><kbd>⌘ K</kbd></label><div class="filters" id="filters" aria-label="詞彙主題分類"></div><span class="result-count" id="resultCount" aria-live="polite"></span></div>
+      <div class="word-grid" id="wordGrid" aria-live="polite"></div>
+      <div class="gohakka-banner"><div class="go-icon">客</div><div><b>查不到想說的那一句？</b><p>前往 GoHakka 客語翻譯系統，查詢更多語句並試聽發音。</p></div><a class="button button-light" href="https://gohakka.org/" target="_blank" rel="noopener noreferrer">開啟 GoHakka <span>↗</span></a></div>
+    </section>
+
+    <section class="song-section" id="songbook"><div class="wrap song-layout">
+      <div class="song-intro"><p class="eyebrow"><span class="section-index">02</span> THE SONGBOOK</p><h2>寫一首<br><em>還沒聽過的歌。</em></h2><p>選一個故事的起點，再挑一種聲音。我們替你把靈感攤開來。</p><div class="hand-note">不用很會寫，<br>有一句真心話就好。<br><span>— 阿婆的歌本</span></div></div>
+      <div class="song-workspace"><div class="controls-card"><div class="control-row"><label for="themeSelect">今天想寫什麼 <span>THEME</span></label><select id="themeSelect"><option value="homesick">想家與思念</option><option value="mountain">山城與風景</option><option value="food">灶下的味道</option><option value="greeting">相遇與問候</option></select></div><div class="control-row"><label for="styleSelect">讓它怎麼唱 <span>MOOD / GENRE</span></label><select id="styleSelect"><option value="folk">暖心民謠</option><option value="indie">獨立流行</option><option value="country">鄉村藍調</option><option value="lofi">Lo-fi 臥室流行</option><option value="acoustic">木吉他小調</option></select></div><div class="button-row"><button class="button button-ink" id="generateBtn">✳ 生成創作靈感</button><button class="button button-ghost" id="surpriseBtn">🎲 隨機靈感盲盒</button></div></div>
+      <article class="lyrics-card" id="lyricsCard"><div class="paper-tape"></div><div class="lyrics-meta"><span>LYRICS / 草稿 <b id="draftNumber">NO. 01</b></span><span class="record-dot">● REC</span></div><h3 id="songTitle">風過个時節</h3><div class="lyrics-rule"></div><pre id="lyricsOutput" class="lyrics-output" aria-live="polite"></pre><div class="lyric-foot"><span>✳ 每一句都可以重新開始</span><button class="text-button" id="copyLyrics">複製歌詞 <span>▣</span></button></div></article>
+      </div>
+    </div></section>
+
+    <section class="section wrap prompt-section" id="suno"><div class="section-heading"><div><p class="eyebrow"><span class="section-index">03</span> SOUND RECIPE</p><h2>把靈感交給 AI <span>・</span> 音樂提示詞</h2><p class="section-desc">複製曲風標籤或完整歌詞 Prompt，到 Suno 開始生成音樂。</p></div><div class="prompt-scribble">copy → paste → play!</div></div>
+      <div class="prompt-grid"><article class="prompt-card style-prompt"><div class="prompt-card-top"><span class="sticky-pin"></span><span class="prompt-label">01 / STYLE OF MUSIC</span><span class="prompt-spark">✳</span></div><h3>曲風標籤</h3><p class="prompt-hint">貼進 Suno 的 Style 欄位</p><div class="code-block" id="stylePrompt">Warm Hakka folk, acoustic guitar, bamboo flute, nostalgic and intimate, gentle female vocal, mountain village atmosphere</div><button class="copy-button" data-copy="stylePrompt">複製曲風標籤 <span>▣</span></button></article>
+      <article class="prompt-card lyric-prompt"><div class="prompt-card-top"><span class="prompt-label">02 / LYRICS PROMPT</span><span class="prompt-spark">♫</span></div><h3>完整歌詞 Prompt</h3><p class="prompt-hint">含段落標籤與客語拼音，可直接貼上</p><div class="code-block code-block-tall" id="fullPrompt"></div><button class="copy-button" data-copy="fullPrompt">複製完整 Prompt <span>▣</span></button></article></div>
+      <div class="suno-cta"><div class="suno-logo">s<span>u</span>no</div><div><b>準備好讓歌聲長出來了嗎？</b><p>帶著你的提示詞，到 Suno 開始創作。</p></div><a href="https://suno.com/" target="_blank" rel="noopener noreferrer" class="button button-accent">前往 Suno AI <span>↗</span></a></div>
+    </section>
+    <footer class="footer wrap"><a class="brand" href="#top"><span class="brand-stamp">山</span><span>山歌備忘錄 <small>Hakka songbook</small></span></a><p>用一個詞，記一段生活。<span>✳</span></p><a href="https://gohakka.org/" target="_blank" rel="noopener noreferrer">GoHakka ↗</a></footer>
+  </main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
